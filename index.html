@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rhuzzel De Leon Rabe | OOP E-Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:    #faf7f2;
+      --warm:     #f3ede3;
+      --sand:     #e8ddd0;
+      --rose:     #c9837a;
+      --rose-lt:  #f5e6e4;
+      --sage:     #7a9e8a;
+      --sage-lt:  #d8eae0;
+      --ink:      #2c2820;
+      --ink-mid:  #5a5248;
+      --ink-soft: #9a9088;
+      --gold:     #b8965a;
+      --gold-lt:  #f0e4cc;
+      --border:   #ddd5c8;
+      --shadow:   rgba(44,40,32,0.07);
+      --shadow-md:rgba(44,40,32,0.13);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'DM Sans', sans-serif;
+      --mono:  'DM Mono', monospace;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* subtle paper texture */
+    body::after {
+      content:'';
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      opacity:.6;
+    }
+
+    /* decorative blobs */
+    .blob { position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; }
+    .b1 { width:520px; height:520px; background:rgba(201,131,122,0.10); top:-120px; right:-160px; }
+    .b2 { width:420px; height:420px; background:rgba(122,158,138,0.08); bottom:-100px; left:-120px; }
+    .b3 { width:280px; height:280px; background:rgba(184,150,90,0.07); top:45%; left:55%; }
+
+    /* ─── NAV ─── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      background:rgba(250,247,242,0.9);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border);
+      height:64px;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 3rem;
+    }
+    .nav-brand {
+      font-family:var(--serif);
+      font-size:1.1rem; font-weight:600;
+      color:var(--ink); letter-spacing:0.01em;
+    }
+    .nav-brand em { color:var(--rose); font-style:italic; }
+
+    .nav-links { display:flex; gap:0.35rem; list-style:none; }
+    .nav-links a {
+      font-family:var(--sans);
+      font-size:0.78rem; font-weight:500;
+      color:var(--ink-mid);
+      text-decoration:none;
+      padding:7px 18px;
+      border-radius:100px;
+      letter-spacing:0.03em;
+      border:1px solid transparent;
+      transition:all 0.2s ease;
+      cursor:pointer;
+    }
+    .nav-links a:hover { background:var(--warm); color:var(--ink); border-color:var(--border); }
+    .nav-links a.active { background:var(--ink); color:var(--cream); border-color:var(--ink); }
+
+    /* ─── PAGES ─── */
+    .page { display:none; position:relative; z-index:1; }
+    .page.active { display:block; animation:pageIn 0.42s ease both; }
+    @keyframes pageIn {
+      from { opacity:0; transform:translateY(16px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .wrap {
+      max-width:1080px; margin:0 auto;
+      padding:100px 2.5rem 80px;
+    }
+
+    /* ─── HOME ─── */
+    .home-grid {
+      display:grid; grid-template-columns:1fr 420px;
+      gap:5rem; align-items:center;
+      min-height:calc(100vh - 64px);
+    }
+
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px;
+      font-family:var(--mono); font-size:0.67rem;
+      color:var(--rose); background:var(--rose-lt);
+      border:1px solid rgba(201,131,122,0.3);
+      padding:5px 14px; border-radius:100px;
+      letter-spacing:0.09em; text-transform:uppercase;
+      margin-bottom:1.8rem;
+      animation:fadeUp .5s ease both;
+    }
+    .eyebrow::before { content:'◆'; font-size:.45rem; }
+
+    h1.hname {
+      font-family:var(--serif);
+      font-size:clamp(3rem,5.5vw,5rem);
+      font-weight:300; line-height:1.08;
+      letter-spacing:-0.01em; color:var(--ink);
+      animation:fadeUp .5s .08s ease both;
+    }
+    h1.hname strong { font-weight:600; color:var(--rose); display:block; }
+
+    .rule {
+      width:56px; height:2px;
+      background:linear-gradient(to right, var(--rose), var(--gold));
+      margin:1.8rem 0;
+      animation:fadeUp .5s .15s ease both;
+    }
+
+    .hmeta {
+      font-family:var(--mono); font-size:0.72rem;
+      color:var(--ink-soft); line-height:2.1;
+      animation:fadeUp .5s .2s ease both;
+    }
+    .hmeta span { color:var(--sage); }
+
+    .hintro {
+      margin-top:1.6rem; font-size:0.94rem;
+      line-height:1.85; color:var(--ink-mid);
+      max-width:450px;
+      animation:fadeUp .5s .26s ease both;
+    }
+
+    .badges {
+      display:flex; gap:.6rem; flex-wrap:wrap;
+      margin-top:2rem;
+      animation:fadeUp .5s .33s ease both;
+    }
+    .pill {
+      font-family:var(--mono); font-size:0.63rem;
+      padding:5px 13px; border-radius:100px;
+      letter-spacing:.07em; text-transform:uppercase; font-weight:500;
+    }
+    .p-rose { background:var(--rose-lt); color:var(--rose); border:1px solid rgba(201,131,122,.3); }
+    .p-sage { background:var(--sage-lt); color:var(--sage); border:1px solid rgba(122,158,138,.3); }
+    .p-gold { background:var(--gold-lt); color:var(--gold); border:1px solid rgba(184,150,90,.3); }
+
+    /* profile card */
+    .pcard {
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:2.4rem;
+      box-shadow:0 8px 40px var(--shadow-md);
+      position:relative; overflow:hidden;
+      animation:fadeUp .5s .18s ease both;
+    }
+    .pcard::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:4px;
+      background:linear-gradient(to right, var(--rose), var(--gold), var(--sage));
+    }
+    .avatar {
+      width:76px; height:76px; border-radius:50%;
+      background:linear-gradient(135deg, var(--rose-lt), var(--gold-lt));
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--serif); font-size:2rem; color:var(--rose);
+      margin-bottom:1.1rem;
+      border:3px solid #fff; box-shadow:0 4px 16px var(--shadow);
+    }
+    .pname { font-family:var(--serif); font-size:1.35rem; font-weight:600; color:var(--ink); }
+    .pcourse { font-family:var(--mono); font-size:0.65rem; color:var(--ink-soft); letter-spacing:.06em; text-transform:uppercase; margin:.3rem 0 1.3rem; }
+    .pstats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.9rem; margin-bottom:1.3rem; }
+    .stat { text-align:center; padding:.8rem .4rem; background:var(--warm); border-radius:12px; }
+    .snum { font-family:var(--serif); font-size:1.5rem; font-weight:600; color:var(--rose); display:block; }
+    .slbl { font-family:var(--mono); font-size:0.57rem; color:var(--ink-soft); letter-spacing:.06em; text-transform:uppercase; margin-top:2px; }
+    .prow { font-size:.8rem; color:var(--ink-mid); display:flex; align-items:center; gap:8px; padding:7px 0; border-top:1px solid var(--border); }
+    .prow:first-of-type { border-top:none; }
+
+    /* ─── SECTION HEADER ─── */
+    .shdr { display:flex; align-items:baseline; gap:1.2rem; margin-bottom:2.8rem; }
+    .snum-lbl { font-family:var(--mono); font-size:.63rem; color:var(--rose); letter-spacing:.12em; text-transform:uppercase; }
+    .stitle { font-family:var(--serif); font-size:2.3rem; font-weight:300; color:var(--ink); letter-spacing:-.02em; }
+    .srule { flex:1; height:1px; background:linear-gradient(to right, var(--border), transparent); }
+
+    /* ─── TABS ─── */
+    .tabs { display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .tb {
+      font-family:var(--sans); font-size:.77rem; font-weight:500;
+      padding:8px 20px; border-radius:100px;
+      border:1px solid var(--border);
+      background:#fff; color:var(--ink-mid);
+      cursor:pointer; transition:all .2s ease; letter-spacing:.02em;
+    }
+    .tb:hover { border-color:var(--rose); color:var(--rose); }
+    .tb.active { background:var(--ink); color:var(--cream); border-color:var(--ink); }
+
+    .tab-panel { display:none; animation:fadeUp .33s ease both; }
+    .tab-panel.active { display:block; }
+
+    /* ─── CARDS ─── */
+    .cards { display:grid; gap:1.3rem; }
+    .c2 { grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+    .c3 { grid-template-columns:repeat(auto-fit,minmax(255px,1fr)); }
+
+    .card {
+      background:#fff; border:1px solid var(--border);
+      border-radius:16px; padding:1.8rem;
+      box-shadow:0 2px 14px var(--shadow);
+      transition:transform .22s, box-shadow .22s, border-color .22s;
+      position:relative; overflow:hidden;
+    }
+    .card:hover { transform:translateY(-4px); box-shadow:0 14px 44px var(--shadow-md); border-color:var(--rose); }
+    .cacc {
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(to right, var(--rose), var(--gold));
+      transform:scaleX(0); transform-origin:left; transition:transform .28s ease;
+    }
+    .card:hover .cacc { transform:scaleX(1); }
+    .cicon { font-size:1.5rem; margin-bottom:.85rem; }
+    .ctitle { font-family:var(--serif); font-size:1.12rem; font-weight:600; color:var(--ink); margin-bottom:.5rem; }
+    .cbody { font-size:.82rem; color:var(--ink-mid); line-height:1.75; }
+    .cchip {
+      display:inline-block; margin-top:1rem;
+      font-family:var(--mono); font-size:.6rem;
+      color:var(--sage); background:var(--sage-lt);
+      border:1px solid rgba(122,158,138,.3);
+      padding:3px 10px; border-radius:100px;
+      letter-spacing:.06em; text-transform:uppercase;
+    }
+
+    /* ─── TABLE ─── */
+    .tbl-wrap { background:#fff; border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:0 2px 14px var(--shadow); }
+    table { width:100%; border-collapse:collapse; }
+    thead { background:var(--warm); }
+    th { font-family:var(--mono); font-size:.63rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); padding:13px 20px; text-align:left; border-bottom:1px solid var(--border); }
+    td { font-size:.82rem; padding:13px 20px; border-bottom:1px solid rgba(221,213,200,.5); color:var(--ink-mid); vertical-align:top; line-height:1.65; }
+    tr:last-child td { border-bottom:none; }
+    tr:hover td { background:var(--warm); }
+    td:first-child { color:var(--ink); font-weight:500; }
+    .ans { color:var(--sage) !important; font-weight:500 !important; }
+
+    /* ─── CODE BLOCK ─── */
+    .codebox { background:#1e1a15; border-radius:12px; overflow:hidden; margin-top:1rem; box-shadow:0 4px 20px rgba(0,0,0,.14); }
+    .cbar { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:#2a2420; border-bottom:1px solid rgba(255,255,255,.05); }
+    .dots { display:flex; gap:6px; }
+    .dot { width:10px; height:10px; border-radius:50%; }
+    .dr { background:#ff6058; } .dy { background:#ffbd2e; } .dg { background:#28c840; }
+    .cfname { font-family:var(--mono); font-size:.6rem; color:rgba(255,255,255,.3); letter-spacing:.06em; }
+    pre { padding:1.3rem 1.5rem; font-family:var(--mono); font-size:.74rem; line-height:1.9; color:#c9bfb0; overflow-x:auto; }
+    .kw  { color:#d4829b; }
+    .cls { color:#7ec8c8; }
+    .fn  { color:#d4a84b; }
+    .str { color:#95c97a; }
+    .cmt { color:#5a5248; font-style:italic; }
+    .num { color:#c9a96e; }
+
+    /* ─── REFLECTION ─── */
+    .refl {
+      background:linear-gradient(135deg,#fff9f7,#f6faf7);
+      border:1px solid var(--border);
+      border-left:4px solid var(--rose);
+      border-radius:0 16px 16px 0;
+      padding:2rem 2rem 2rem 2.3rem;
+      margin-top:1.4rem; position:relative;
+    }
+    .refl-lbl { font-family:var(--mono); font-size:.6rem; color:var(--rose); letter-spacing:.12em; text-transform:uppercase; margin-bottom:.7rem; }
+    .refl p { font-family:var(--serif); font-size:1.04rem; font-style:italic; color:var(--ink-mid); line-height:1.9; }
+    .refl-mark { position:absolute; top:8px; right:18px; font-family:var(--serif); font-size:5rem; color:var(--rose); opacity:.09; line-height:1; }
+
+    /* ─── CONTACT ─── */
+    .cgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.1rem; margin-top:1.5rem; }
+    .ccard { background:#fff; border:1px solid var(--border); border-radius:16px; padding:1.3rem 1.5rem; display:flex; align-items:flex-start; gap:.9rem; box-shadow:0 2px 12px var(--shadow); transition:all .22s; }
+    .ccard:hover { transform:translateY(-3px); box-shadow:0 8px 28px var(--shadow-md); }
+    .cico { width:42px; height:42px; border-radius:12px; background:var(--warm); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .clbl { font-family:var(--mono); font-size:.59rem; color:var(--ink-soft); letter-spacing:.1em; text-transform:uppercase; margin-bottom:3px; }
+    .cval { font-size:.83rem; color:var(--ink); font-weight:500; }
+
+    /* ─── FOOTER ─── */
+    footer { position:relative; z-index:1; text-align:center; padding:2rem; font-family:var(--mono); font-size:.63rem; color:var(--ink-soft); border-top:1px solid var(--border); letter-spacing:.06em; }
+    footer span { color:var(--rose); }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(14px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    ::-webkit-scrollbar { width:5px; height:5px; }
+    ::-webkit-scrollbar-track { background:var(--warm); }
+    ::-webkit-scrollbar-thumb { background:var(--sand); border-radius:3px; }
+
+    @media(max-width:800px){
+      nav { padding:0 1.2rem; }
+      .wrap { padding:88px 1.2rem 60px; }
+      .home-grid { grid-template-columns:1fr; gap:2.5rem; }
+      .pcard { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Rhuzzel <em>De Leon Rabe</em></div>
+  <ul class="nav-links">
+    <li><a class="nav-btn active" data-page="home">Home</a></li>
+    <li><a class="nav-btn" data-page="midterm">Midterm</a></li>
+    <li><a class="nav-btn" data-page="final">Final</a></li>
+    <li><a class="nav-btn" data-page="contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div id="home" class="page active">
+  <div class="wrap">
+    <div class="home-grid">
+      <div>
+        <div class="eyebrow">E-Portfolio · Object-Oriented Programming</div>
+        <h1 class="hname">Rhuzzel De Leon <strong>Rabe</strong></h1>
+        <div class="rule"></div>
+        <p class="hmeta">
+          Course &nbsp;<span>Object-Oriented Programming</span><br>
+          Section &nbsp;<span>BSIT 2-1</span><br>
+          School &nbsp;&nbsp;<span>Polytechnic University of the Philippines</span>
+        </p>
+        <p class="hintro">
+          This e-portfolio showcases my journey through Object-Oriented Programming in Java —
+          from core concepts like encapsulation and inheritance to hands-on activities,
+          quizzes, and reflections on my growth as a programmer.
+        </p>
+        <div class="badges">
+          <span class="pill p-rose">Java</span>
+          <span class="pill p-sage">OOP Concepts</span>
+          <span class="pill p-gold">AY 2025–2026</span>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="avatar">R</div>
+        <div class="pname">Rhuzzel Rabe</div>
+        <div class="pcourse">BSIT 2-1 · PUP · OOP</div>
+        <div class="pstats">
+          <div class="stat"><span class="snum">3</span><span class="slbl">Activities</span></div>
+          <div class="stat"><span class="snum">2</span><span class="slbl">Exams</span></div>
+          <div class="stat"><span class="snum">Java</span><span class="slbl">Language</span></div>
+        </div>
+        <div class="prow">✉️ &nbsp;rabe.rhuzzel.deleon@gmail.com</div>
+        <div class="prow">🎓 &nbsp;Polytechnic University of the Philippines</div>
+        <div class="prow">💻 &nbsp;Object-Oriented Programming</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MIDTERM ══ -->
+<div id="midterm" class="page">
+  <div class="wrap">
+    <div class="shdr">
+      <span class="snum-lbl">01</span>
+      <h2 class="stitle">Midterm</h2>
+      <div class="srule"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tb active" data-tab="quizzes">Quizzes</button>
+      <button class="tb" data-tab="seatwork">Seatwork</button>
+      <button class="tb" data-tab="activities">Activities</button>
+      <button class="tb" data-tab="exam">Exam</button>
+    </div>
+
+    <!-- Quizzes -->
+    <div id="quizzes" class="tab-panel active">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Question</th><th>Answer</th><th>Explanation</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>What is encapsulation in OOP?</td>
+              <td class="ans">Bundling data and methods inside a class</td>
+              <td>Encapsulation hides internal state and requires interaction through defined methods, improving security and maintainability.</td>
+            </tr>
+            <tr>
+              <td>Which keyword is used for inheritance in Java?</td>
+              <td class="ans"><code>extends</code></td>
+              <td>The <code>extends</code> keyword allows a subclass to inherit fields and methods from a parent class.</td>
+            </tr>
+            <tr>
+              <td>What is polymorphism?</td>
+              <td class="ans">Ability to take many forms</td>
+              <td>Polymorphism allows one interface to represent different underlying data types — enabling method overriding and overloading.</td>
+            </tr>
+            <tr>
+              <td>What does the <code>abstract</code> keyword do?</td>
+              <td class="ans">Declares a class or method that must be overridden</td>
+              <td>An abstract class cannot be instantiated. Abstract methods have no body and must be implemented by subclasses.</td>
+            </tr>
+            <tr>
+              <td>What is an interface in Java?</td>
+              <td class="ans">A contract defining methods a class must implement</td>
+              <td>Interfaces support multiple inheritance. A class can implement many interfaces using the <code>implements</code> keyword.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Seatwork -->
+    <div id="seatwork" class="tab-panel">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Task / Question</th><th>Answer / Output</th><th>Explanation</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Write a class with a constructor</td>
+              <td class="ans">See Activities tab</td>
+              <td>A constructor initializes an object's state when created using <code>new</code>. It shares the class name and has no return type.</td>
+            </tr>
+            <tr>
+              <td>Demonstrate getter and setter methods</td>
+              <td class="ans">Encapsulated field access</td>
+              <td>Getters and setters provide controlled access to private class members, supporting the encapsulation principle of OOP.</td>
+            </tr>
+            <tr>
+              <td>Create a subclass using inheritance</td>
+              <td class="ans">Used <code>extends</code> keyword</td>
+              <td>The subclass inherits all non-private methods and fields from the parent and can override or add its own behavior.</td>
+            </tr>
+            <tr>
+              <td>Add your seatwork here</td>
+              <td class="ans">Your answer</td>
+              <td>Your explanation here.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Activities -->
+    <div id="activities" class="tab-panel">
+      <div class="cards c3">
+
+        <div class="card">
+          <div class="cacc"></div>
+          <div class="cicon">🏧</div>
+          <div class="ctitle">ATM Simulation</div>
+          <div class="cbody">Console-based ATM demonstrating encapsulation — private balance with public deposit/withdraw methods and input validation.</div>
+          <div class="codebox">
+            <div class="cbar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><div class="cfname">ATM.java</div></div>
+            <pre><span class="kw">public class</span> <span class="cls">ATM</span> {
+  <span class="kw">private double</span> balance;
+
+  <span class="kw">public</span> <span class="fn">ATM</span>(<span class="kw">double</span> initial) {
+    <span class="kw">this</span>.balance = initial;
+  }
+
+  <span class="kw">public void</span> <span class="fn">deposit</span>(<span class="kw">double</span> amt) {
+    balance += amt;
+    System.out.println(<span class="str">"Deposited: ₱"</span> + amt);
+  }
+
+  <span class="kw">public void</span> <span class="fn">withdraw</span>(<span class="kw">double</span> amt) {
+    <span class="kw">if</span> (amt &gt; balance)
+      System.out.println(<span class="str">"Insufficient funds."</span>);
+    <span class="kw">else</span> balance -= amt;
+  }
+}</pre>
+          </div>
+          <span class="cchip">Encapsulation</span>
+        </div>
+
+        <div class="card">
+          <div class="cacc"></div>
+          <div class="cicon">🔀</div>
+          <div class="ctitle">Decision Structures</div>
+          <div class="cbody">Uses <code>if-else</code> and <code>switch</code> statements to evaluate student grades and display remarks.</div>
+          <div class="codebox">
+            <div class="cbar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><div class="cfname">Grade.java</div></div>
+            <pre><span class="kw">public class</span> <span class="cls">Grade</span> {
+  <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+    <span class="kw">int</span> score = <span class="num">88</span>;
+    <span class="kw">if</span> (score &gt;= <span class="num">90</span>)
+      System.out.println(<span class="str">"Excellent"</span>);
+    <span class="kw">else if</span> (score &gt;= <span class="num">75</span>)
+      System.out.println(<span class="str">"Passed"</span>);
+    <span class="kw">else</span>
+      System.out.println(<span class="str">"Failed"</span>);
+  }
+}</pre>
+          </div>
+          <span class="cchip">Control Flow</span>
+        </div>
+
+        <div class="card">
+          <div class="cacc"></div>
+          <div class="cicon">⚙️</div>
+          <div class="ctitle">Methods</div>
+          <div class="cbody">Method declaration, parameters, return types, and method overloading in a simple calculator class.</div>
+          <div class="codebox">
+            <div class="cbar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><div class="cfname">Calculator.java</div></div>
+            <pre><span class="kw">public class</span> <span class="cls">Calculator</span> {
+  <span class="kw">public int</span> <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+    <span class="kw">return</span> a + b;
+  }
+
+  <span class="cmt">// Overloaded method</span>
+  <span class="kw">public double</span> <span class="fn">add</span>(<span class="kw">double</span> a, <span class="kw">double</span> b) {
+    <span class="kw">return</span> a + b;
+  }
+}</pre>
+          </div>
+          <span class="cchip">Overloading</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Exam -->
+    <div id="exam" class="tab-panel">
+      <div class="cards c2">
+        <div class="card">
+          <div class="cacc"></div>
+          <div class="cicon">📄</div>
+          <div class="ctitle">Exam Code / Answer</div>
+          <div class="cbody">Add your midterm exam code or written answers below.</div>
+          <div class="codebox">
+            <div class="cbar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><div class="cfname">MidtermExam.java</div></div>
+            <pre><span class="cmt">// Replace with your actual exam code</span>
+<span class="kw">public class</span> <span class="cls">MidtermExam</span> {
+  <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+    <span class="cmt">// Your solution here</span>
+  }
+}</pre>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cacc"></div>
+          <div class="cicon">💭</div>
+          <div class="ctitle">Exam Reflection</div>
+          <div class="refl">
+            <div class="refl-mark">"</div>
+            <div class="refl-lbl">My Reflection</div>
+            <p>Write your midterm exam reflection here. What was challenging? What did you learn? How did you approach problem-solving, and what would you do differently next time?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ FINAL ══ -->
+<div id="final" class="page">
+  <div class="wrap">
+    <div class="shdr">
+      <span class="snum-lbl">02</span>
+      <h2 class="stitle">Final</h2>
+      <div class="srule"></div>
+    </div>
+
+    <div class="cards c3">
+      <div class="card">
+        <div class="cacc"></div>
+        <div class="cicon">📝</div>
+        <div class="ctitle">Final Quizzes</div>
+        <div class="cbody">Final quiz questions, answers, and explanations will be added here after the final term.</div>
+        <span class="cchip">Coming Soon</span>
+      </div>
+      <div class="card">
+        <div class="cacc"></div>
+        <div class="cicon">💻</div>
+        <div class="ctitle">Final Activities</div>
+        <div class="cbody">Final Java programs, code screenshots, and explanations will be uploaded here.</div>
+        <span class="cchip">Coming Soon</span>
+      </div>
+      <div class="card">
+        <div class="cacc"></div>
+        <div class="cicon">🎯</div>
+        <div class="ctitle">Final Exam</div>
+        <div class="cbody">Final exam code, answers, and overall course reflection will be added here.</div>
+        <span class="cchip">Coming Soon</span>
+      </div>
+    </div>
+
+    <div class="refl" style="margin-top:2.5rem;">
+      <div class="refl-mark">"</div>
+      <div class="refl-lbl">Overall Course Reflection</div>
+      <p>Write your overall reflection on the OOP course here. What were the biggest lessons learned? How has your thinking about software design changed? What challenges helped you grow the most?</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div id="contact" class="page">
+  <div class="wrap">
+    <div class="shdr">
+      <span class="snum-lbl">03</span>
+      <h2 class="stitle">Contact</h2>
+      <div class="srule"></div>
+    </div>
+    <p style="font-size:.92rem; color:var(--ink-mid); max-width:460px; line-height:1.8;">Feel free to reach out for questions, collaboration, or feedback on this portfolio.</p>
+    <div class="cgrid">
+      <div class="ccard"><div class="cico">✉️</div><div><div class="clbl">Email</div><div class="cval">rabe.rhuzzel.deleon@gmail.com</div></div></div>
+      <div class="ccard"><div class="cico">🎓</div><div><div class="clbl">School</div><div class="cval">Polytechnic University of the Philippines</div></div></div>
+      <div class="ccard"><div class="cico">📁</div><div><div class="clbl">GitHub</div><div class="cval">github.com/yourhandle</div></div></div>
+      <div class="ccard"><div class="cico">🗓️</div><div><div class="clbl">Section</div><div class="cval">BSIT 2-1 · AY 2025–2026</div></div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 &nbsp;·&nbsp; <span>Rhuzzel De Leon Rabe</span> &nbsp;·&nbsp; OOP E-Portfolio &nbsp;·&nbsp; PUP BSIT 2-1
+</footer>
+
+<script>
+  // ── Page navigation ──
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const pages   = document.querySelectorAll('.page');
+
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      const target = btn.dataset.page;
+      navBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pages.forEach(p => {
+        p.classList.remove('active');
+        if (p.id === target) p.classList.add('active');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // ── Tab navigation ──
+  document.addEventListener('click', e => {
+    if (!e.target.classList.contains('tb')) return;
+    const btn    = e.target;
+    const tabId  = btn.dataset.tab;
+    const parent = btn.closest('.page');
+
+    parent.querySelectorAll('.tb').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    parent.querySelectorAll('.tab-panel').forEach(p => {
+      p.classList.remove('active');
+      if (p.id === tabId) p.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
